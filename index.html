@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Физика ОГЭ — Пошаговая система подготовки</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --surface-warm: #fff9eb;
+      --ink: #132238;
+      --muted: #51657e;
+      --line: #d6e0ee;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(19, 34, 56, 0.06);
+    }
+* { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #fff; font-weight: 800; font-size: 18px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tab-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .progress-pill {
+      background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--accent-dark);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 22px 18px 56px; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #fff; border-radius: 20px; padding: 24px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.5vw, 32px); line-height: 1.2; }
+    .hero p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.92); max-width: 780px; font-size: 15px; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px; padding: 10px 14px;
+    }
+
+    .hero-stat strong { display: block; font-size: 20px; }
+    .hero-stat span { font-size: 12px; opacity: 0.9; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; margin-bottom: 14px;
+    }
+
+    .section-head h2 { margin: 0; font-size: 20px; }
+    .section-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+    .scheme-wrap {
+      overflow-x: auto; background: var(--surface-alt);
+      border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 18px;
+    }
+
+    .chain-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+
+    .topic-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+
+    .topic-step {
+      display: inline-block; background: var(--accent-soft); color: var(--accent-dark);
+      font-weight: 800; font-size: 12px; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+
+    .topic-title { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .topic-desc { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .topic-links { font-size: 12.5px; background: var(--surface-alt); border-radius: 10px; padding: 8px 10px; }
+    .t
+
+
+
+opic-links div + div { margin-top: 4px; }
+
+
+.btn {
+      border: none; border-radius: 10px; padding: 10px 14px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--line); }
+
+    .lesson-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    .lesson-pill {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .lesson-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .mini-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px; margin: 12px 0 18px; font-size: 13px; font-weight: 700;
+    }
+
+    .mini-node { background: #fff; border: 1px solid #bfd0ea; border-radius: 9px; padding: 6px 10px; }
+    .mini-arrow { color: var(--accent); font-weight: 900; }
+
+    .rule-box {
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; margin-bottom: 24px; background: #fff;
+    }
+
+    .rule-badge {
+      display: inline-block; background: #e0f2fe; color: #0369a1;
+      font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+
+    .rule-title { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+    .rule-text { margin: 0 0 14px; color: var(--ink); font-size: 15px; }
+
+    .formula-card {
+      background: #f8faff; border: 1.5px solid #c7d7f5;
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+
+    .formula-label {
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--accent-dark); margin-bottom: 10px;
+    }
+
+    .math-display {
+      font-family: "Cambria Math", "STIX Two Text", "PT Serif", Georgia, serif;
+      font-size: 24px; font-weight: 600; color: #0f172a;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #ffffff; border: 1px solid #dbe6f8;
+      border-radius: 10px; margin-bottom: 12px;
+    }
+
+    .math-display sub, .math-display sup { font-size: 72%; line-height: 0; position: relative; vertical-align: baseline; }
+    .math-display sup { top: -0.45em; }
+    .math-display sub { bottom: -0.22em; }
+
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.15; }
+    .frac-top { padding: 0 6px 3px; border-bottom: 2px solid #0f172a; }
+    .frac-bot { padding: 3px 6px 0; }
+
+    .vars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+
+    .var-chip {
+      background: #ffffff; border: 1px solid #d9e4f5; border-radius: 9px;
+      padding: 7px 10px; font-size: 13px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+
+    .var-sym { font-family: "Cambria Math", "PT Serif", Georgia, serif; font-weight: 700; font-size: 16px; color: var(--accent-dark); }
+    .var-name { color: var(--ink); flex: 1; }
+    .var-unit { font-weight: 700; color: var(--muted); font-size: 12px; }
+
+    .memo-box {
+      background: var(--surface-warm); border: 1px solid #f5d08a;
+      border-left: 5px solid var(--warn); border-radius: 12px; padding: 13px 15px; margin-bottom: 16px;
+    }
+
+    .memo-title { font-weight: 800; font-size: 14px; color: #92400e; margin-bottom: 4px; }
+    .memo-text { margin: 0; font-size: 14px; color: #292524; }
+    .tasks-header { font-weight: 800; font-size: 15px; margin: 0 0 10px; color: var(--accent-dark); }
+    .task-card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .task-q { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+    .options-list { display: grid; ga
+
+
+p: 7px; margin-bottom: 8px; }
+.opt-btn {
+      text-align: left; background: #fff; border: 1px solid #c8d6ea;
+      border-radius: 9px; padding: 9px 12px; font-size: 14px; cursor: pointer; color: var(--ink);
+    }
+
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+
+    .feedback { margin-top: 8px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .search-input { flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #fff; }
+    .memo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .bank-card { border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: #fff; }
+    .bank-topic { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .bank-title { font-size: 16px; font-weight: 800; margin: 0 0 8px; }
+    .footer-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  </style>
+</head>
+
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ОГЭ</div>
+        <div>
+          <div class="brand-title">Физика ОГЭ — Система подготовки</div>
+          <div class="brand-sub">Последовательный курс • Схемы • Памятки • 3 задачи к каждому правилу</div>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Разделы сайта">
+        <button class="tab-btn active" data-tab="map" onclick="switchTab('map')">Схема тем</button>
+        <button class="tab-btn" data-tab="lessons" onclick="switchTab('lessons')">Уроки и задачи</button>
+        <button class="tab-btn" data-tab="memos" onclick="switchTab('memos')">Памятки и формулы</button>
+      </nav>
+      <div class="progress-pill" id="progressPill">Верно решено: 0 / 0</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Подготовка к ОГЭ по физике: от базовых понятий до экзамена</h1>
+      <p>
+        Темы идут строго по логике усложнения и соединены схемами связей. У каждой формулы и правила есть
+        понятная запись с расшифровкой величин, памятка для запоминания и 3 задачи сразу после теории.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>6 тем</strong><span>От механики до ядра атома</span></div>
+        <div class="hero-stat"><strong>12 правил</strong><span>С памятками и единицами СИ</span></div>
+        <div class="hero-stat"><strong>36 задач</strong><span>По 3 вопроса после каждого правила</span></div>
+        <div class="hero-stat"><strong>100% в браузере</strong><span>Сохраняет прогресс автоматически</span></div>
+      </div>
+    </section>
+
+    <section id="view-map" class="view">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Общая схема последовательностей в физике ОГЭ</h2>
+            <p>Стрелки показывают, как понятия и законы одного этапа переходят в следующий</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTopic(0)">Начать с 1-й темы →</button>
+        </div>
+
+        <div class="scheme-wrap">
+          <svg viewBox="0 0 980 230" width="100%" height="230" role="img" aria-label="Схема связей тем ОГЭ по физике">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"></path>
+              </marker>
+            </defs>
+            <rect x="14" y="20" width="145" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="86" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">1. Кинематика</text>
+            <text x="86" y="68" text-anchor="middle" font-size="11" fill="#334155">Путь, время, скорость</text>
+
+            <rect x="184" y="20" width="145" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="256" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">2. Динамика и силы</text>
+            <text x="256" y="68" text-anchor="middle" font-size="11" fill="#334155">Тяжесть, упругость</text>
+
+            <rect x="354" y="20" width="145" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="426" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">3. Работа и энергия</text>
+            <text x="426" y="68" text-anchor="middle" font-size="11" fill="#334155">Мощность, КПД</text>
+
+            <rect x="524" y="20" width="145" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="596" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">4. Теплота</text>
+            <text x="596" y="68" text-anchor="middle" font-size="11" fill="#334155">Нагрев, плавление</text>
+
+            <rect x="694" y="20" width="145" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="766" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">5. Электричество</text>
+            <text x="766" y="68" text-anchor="middle" font-size="11" fill="#334155">Ток, Ом, работа</text>
+
+            <rect x="854" y="20" width="115" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"></rect>
+            <text x="911" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">6. Свет и атом</text>
+            <text x="911" y="68" text-anchor="middle" font-size="11" fill="#334155">Отражение, ядро</text>
+
+            <line x1="159" y1="56" x2="182" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"></line>
+            <line x1="329" y1="56" x2="352" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"></line>
+            <line x1="499" y1="56" x2="522" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"></line>
+            <line x1="669" y1="56" x2="692" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"></line>
+            <line x1="839" y1="56" x2="852" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"></line>
+            <rect x="184" y="132" width="315" height="72" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"></rect>
+            <text x="341" y="158" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Общий стержень всего курса</text>
+            <text x="341" y="178" text-anchor="middle" font-size="11" fill="#475569">СИ (м, кг, с, Дж, Вт, В, А, Ом) • Преобразование энергии • КПД</text>
+            <line x1="256" y1="92" x2="290" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"></line>
+            <line x1="426" y1="92" x2="395" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"></line>
+            <line x1="596" y1="92" x2="465" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"></line>
+            <line x1="766" y1="92" x2="495" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"></line>
+          </svg>
+        </div>
+
+        <div class="chain-list" id="topicChainList"></div>
+      </div>
+    </section>
+
+
+<section id="view-lessons" class="view" style="display:none;">
+      <div class="lesson-nav" id="lessonNav"></div>
+      <div class="card" id="lessonContent"></div>
+    </section>
+
+    <section id="view-memos" class="view" style="display:none;">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Все памятки и формулы для повторения</h2>
+            <p>Быстрый справочник мнемоник, частых ловушек ОГЭ и величин в системе СИ</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="memoSearch" class="search-input" placeholder="Поиск по формуле, правилу или памятке..." oninput="renderMemosBank()" />
+          <button class="btn btn-soft" onclick="resetProgress()">Сбросить прогресс</button>
+        </div>
+        <div class="memo-grid" id="memosBankList"></div>
+      </div>
+    </section>
+  </main>
+
+<script>
+const STORAGE_KEY = "oge_physics_progress_v1";
+const TOPICS = [
+{
+    id: "kinematics",
+    step: "Тема 1",
+    section: "Механика",
+    title: "Равномерное движение и средняя скорость",
+    summary: "Как связаны путь, время и скорость, почему среднюю скорость нельзя считать простым средним арифметическим.",
+    prev: "Старт курса (единицы СИ: м, с, м/с)",
+    next: "Тема 2: Силы и законы Ньютона",
+    flow: ["Путь s и время t", "Скорость v = s / t", "Средняя скорость v_ср = s_общ / t_общ"],
+    rules: [
+      {
+        id: "r1",
+        badge: "Формула и правило",
+        title: "Скорость при равномерном движении",
+        text: "При равномерном движении тело за любые равные промежутки времени проходит одинаковый путь. Чтобы найти скорость, нужно пройденный путь разделить на время движения.",
+        formulaType: "frac",
+        formulaTitle: "Формула скорости",
+        left: "v", num: "s", den: "t",
+        vars: [
+          { sym: "v", name: "скорость", unit: "м/с" },
+          { sym: "s", name: "пройденный путь", unit: "м" },
+          { sym: "t", name: "время движения", unit: "с" }
+        ],
+        memoTitle: "Памятка «Треугольник скорости»",
+        memoText: "Вверху треугольника — путь s, внизу слева — скорость v, внизу справа — время t. Закрой пальцем то, что ищешь: s = v · t, v = s / t, t = s / v. Не забудь перевести км/ч в м/с: раздели на 3,6!",
+        tasks: [
+          { q: "1. Автомобиль проехал 180 м за 15 с равномерно. Чему равна его скорость?", options: ["12 м/с", "2700 м/с", "0,08 м/с", "165 м/с"], ans: 0, explain: "Делим путь на время: v = 180 / 15 = 12 м/с." },
+          { q: "2. Поезд движется со скоростью 72 км/ч. Какая это скорость в м/с?", options: ["20 м/с", "72 м/с", "259,2 м/с", "2 м/с"], ans: 0, explain: "72 км/ч = 72 000 м / 3600 с = 20 м/с." },
+          { q: "3. Велосипедист едет со скоростью 6 м/с. Какой путь он проедет за 0,5 мин?", options: ["3 м", "180 м", "12 м", "300 м"], ans: 1, explain: "0,5 мин = 30 с. Затем s = v · t = 6 · 30 = 180 м." }
+        ]
+      },
+      {
+        id: "r2",
+        badge: "Важная ловушка ОГЭ",
+        title: "Средняя скорость на всём пути",
+        text: "Средняя скорость неравномерного движения всегда равна отношению всего пройденного пути ко всему затраченному времени, включая остановки.",
+        formulaType: "frac",
+        formulaTitle: "Формула средней скорости",
+        left: "v_ср", num: "s_1 + s_2", den: "t_1 + t_2",
+        vars: [
+          { sym: "v_ср", name: "средняя скорость", unit: "м/с" },
+          { sym: "s_1 + s_2", name: "весь путь", unit: "м" },
+          { sym: "t_1 + t_2", name: "всё время (с остановками)", unit: "с" }
+        ],
+        memoTitle: "Памятка «Не складывай скорости напрямую!»",
+        memoText: "Нельзя просто сложить две скорости и поделить на 2. Сначала найди ВЕСЬ путь и ВСЁ время (включая стояние), а потом раздели одно на другое.",
+        tasks: [
+          { q: "1. Пешеход шёл 100 м за 50 с и ещё 200 м за 100 с. Чему равна его средняя скорость?", options: ["2 м/с", "2,5 м/с", "3 м/с", "1,5 м/с"], ans: 0, explain: "Весь путь s = 300 м, всё время t = 150 с. v_ср = 300 / 150 = 2 м/с." },
+          { q: "2. Машина ехала 20 с со скоростью 10 м/с и стояла 20 с. Какова средняя скорость за все 40 с?", options: ["10 м/с", "5 м/с", "20 м/с", "0 м/с"], ans: 1, explain: "Путь s = 10 · 20 = 200 м, время t = 40 с. v_ср = 200 / 40 = 5 м/с." },
+          { q: "3. Почему при расчёте средней скорости нельзя складывать v₁ и v₂ и делить на 2?", options: ["На разных участках тело может двигаться разное время", "Скорость измеряется в километрах", "При остановке скорость отрицательна", "Так делать можно всегда"], ans: 0, explain: "В общем случае средняя скорость равна отношению всего пути ко всему времени." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "dynamics",
+    step: "Тема 2",
+    section: "Механика",
+    title: "Сила тяжести, сила упругости и закон Гука",
+    summary: "Как масса связана с силой тяжести и как растяжение пружины зависит от приложенной силы.",
+    prev: "Тема 1: Скорость и путь",
+
+
+next: "Тема 3: Работа, мощность и энергия",
+    flow: ["Масса m", "Сила тяжести F_тяж = m · g", "Удлинение Δx → Сила упругости F_упр = k · |Δx|"],
+    rules: [
+      {
+        id: "r3",
+        badge: "Формула силы",
+        title: "Сила тяжести",
+        text: "Сила тяжести — это сила притяжения тела к Земле. Она направлена вертикально вниз и прямо пропорциональна массе тела.",
+        formulaType: "prod",
+        formulaTitle: "Формула силы тяжести",
+        left: "F_тяж", right: "m · g",
+        vars: [
+          { sym: "F_тяж", name: "сила тяжести", unit: "Н" },
+          { sym: "m", name: "масса тела", unit: "кг" },
+          { sym: "g", name: "ускорение свободного падения", unit: "≈ 10 Н/кг" }
+        ],
+        memoTitle: "Памятка «Масса — в килограммы, g — около 10»",
+        memoText: "В ОГЭ по физике чаще всего берут g = 10 Н/кг. Если масса дана в граммах — обязательно раздели на 1000, чтобы получить килограммы.",
+        tasks: [
+          { q: "1. Какая сила тяжести действует на тело массой 4 кг (g = 10 Н/кг)?", options: ["40 Н", "0,4 Н", "14 Н", "400 Н"], ans: 0, explain: "F_тяж = m · g = 4 · 10 = 40 Н." },
+          { q: "2. На тело действует сила тяжести 25 Н. Чему равна его масса (g = 10 Н/кг)?", options: ["2,5 кг", "250 кг", "0,25 кг", "15 кг"], ans: 0, explain: "m = F_тяж / g = 25 / 10 = 2,5 кг." },
+          { q: "3. Куда направлена сила тяжести?", options: ["Вертикально вниз к центру Земли", "Вдоль движения тела", "Вертикально вверх", "Перпендикулярно опоре"], ans: 0, explain: "Сила тяжести всегда направлена вертикально вниз." }
+        ]
+      },
+      {
+        id: "r4",
+        badge: "Закон Гука",
+        title: "Сила упругости при малых деформациях",
+        text: "Сила упругости возникает при деформации тела и стремится вернуть его в исходное состояние. При упругой деформации она прямо пропорциональна удлинению Δx.",
+        formulaType: "prod",
+        formulaTitle: "Закон Гука",
+        left: "F_упр", right: "k · |Δx|",
+        vars: [
+          { sym: "F_упр", name: "сила упругости", unit: "Н" },
+          { sym: "k", name: "жёсткость пружины", unit: "Н/м" },
+          { sym: "|Δx|", name: "модуль изменения длины", unit: "м" }
+        ],
+        memoTitle: "Памятка «Δx — это ИЗМЕНЕНИЕ длины, а не вся длина!»",
+        memoText: "Пружина была 10 см, стала 14 см — берём разницу 14 − 10 = 4 см = 0,04 м. Всегда вычитай начальную длину и переводи сантиметры в метры!",
+        tasks: [
+          { q: "1. Пружина жёсткостью 200 Н/м растянулась на 0,05 м. Чему равна сила упругости?", options: ["10 Н", "4000 Н", "0,1 Н", "200 Н"], ans: 0, explain: "F_упр = k · |Δx| = 200 · 0,05 = 10 Н." },
+          { q: "2. Пружина длиной 12 см растянулась до 15 см под действием силы 6 Н. Какова жёсткость?", options: ["200 Н/м", "40 Н/м", "50 Н/м", "90 Н/м"], ans: 0, explain: "Δx = 15 − 12 = 3 см = 0,03 м. k = 6 / 0,03 = 200 Н/м." },
+          { q: "3. Во сколько раз увеличится сила упругости при увеличении растяжения в 3 раза?", options: ["В 3 раза", "В 9 раз", "В 6 раз", "Не изменится"], ans: 0, explain: "По закону Гука сила упругости прямо пропорциональна удлинению." }
+        ]
+      }
+    ]
+  },
+{
+    id: "energy",
+    step: "Тема 3",
+    section: "Механика",
+    title: "Механическая работа, мощность и КПД",
+    summary: "Когда сила совершает работу, как быстро она выполняется и какая доля энергии идёт на пользу.",
+    prev: "Тема 2: Силы и закон Гука",
+    next: "Тема 4: Тепловые явления",
+    flow: ["Работа A = F · s", "Мощность N = A / t", "КПД η = (A_пол / A_затр) · 100%"],
+    rules: [
+      {
+        id: "r5",
+        badge: "Формула работы",
+        title: "Механическая работа",
+        text: "Механическая работа совершается, когда на тело действует сила и оно перемещается. Если сила направлена вдоль движения, работа равна произведению силы на путь.",
+        formulaType: "prod",
+        formulaTitle: "Формула механической работы",
+        left: "A", right: "F · s",
+        vars: [
+          { sym: "A", name: "механическая работа", unit: "Дж" },
+          { sym: "F", name: "сила вдоль перемещения", unit: "Н" },
+          { sym: "s", name: "пройденный путь", unit: "м" }
+        ],
+        memoTitle: "Памятка «Нет пути — нет работы!»",
+        memoText: "Если ты давишь на стену, но стена стоит на месте (s = 0 м), механическая работа равна нулю: A = F · 0 = 0 Дж. Единица работы — Джоуль (Дж).",
+        tasks: [
+          { q: "1. Какую работу совершает сила 50 Н на пути 6 м вдоль направления силы?", options: ["300 Дж", "8,33 Дж", "56 Дж", "30 Дж"], ans: 0, explain: "A = F · s = 50 · 6 = 300 Дж." },
+          { q: "2. Штангист удерживает штангу неподвижно в течение 5 с. Какую работу он совершает?", options: ["0 Дж", "500 Дж", "250 Дж", "Зависит от массы"], ans: 0, explain: "Перемещения нет (s = 0), значит работа A = 0 Дж." },
+          { q: "3. Какая работа совершается при подъёме груза 2 кг на высоту 3 м (g = 10 Н/кг)?", options: ["60 Дж", "6 Дж", "15 Дж", "30 Дж"], ans: 0, explain: "Сила F_тяж = 2 · 10 = 20 Н, путь s = 3 м. A = 20 · 3 = 60 Дж." }
+        ]
+      },
+      {
+        id: "r6",
+        badge: "Мощность и КПД",
+        title: "Мощность и коэффициент полезного действия",
+        text: "Мощность показывает скорость выполнения работы (сколько джоулей совершается за 1 секунду). КПД показывает, какую долю затраченной работы составляет полезная.",
+        formulaType: "frac",
+        formulaTitle: "Формула мощности",
+        left: "N", num: "A", den: "t",
+        vars: [
+          { sym: "N", name: "мощность", unit: "Вт" },
+          { sym: "A", name: "работа", unit: "Дж" },
+          { sym: "t", name: "время", unit: "с" }
+        ],
+        memoTitle: "Памятка «КПД никогда не больше 100%»",
+        memoText: "В формуле КПД делим МЕНЬШЕЕ (полезное) на БОЛЬШЕЕ (затраченное) и умножаем на 100%. Если вышло больше 100% — перепутал числитель и знаменатель!",
+        tasks: [
+          { q: "1. Механизм совершил работу 1200 Дж за 4 с. Чему равна его мощность?", options: ["300 Вт", "4800 Вт", "0,003 Вт", "1204 Вт"], ans: 0, explain: "N = A / t = 1200 / 4 = 300 Вт." },
+          { q: "2. Полезная работа равна 600 Дж, а затраченная — 800 Дж. Чему равен КПД?", options: ["75%", "133%", "25%", "200%"], ans: 0, explain: "η = (600 / 800) · 100% = 75%." },
+          { q: "3. В какой единице СИ измеряется мощность?", options: ["Ватт (Вт)", "Джоуль (Дж)", "Ньютон (Н)", "Вольт (В)"], ans: 0, explain: "Мощность измеряется в ваттах: 1 Вт = 1 Дж / 1 с." }
+        ]
+      }
+    ]
+  },
+
+
+{
+    id: "thermal",
+    step: "Тема 4",
+    section: "Тепловые явления",
+    title: "Количество теплоты при нагревании и плавлении",
+    summary: "От чего зависит теплота при изменении температуры и при переходе вещества из твёрдого состояния в жидкое.",
+    prev: "Тема 3: Работа, мощность и КПД",
+    next: "Тема 5: Электрический ток и закон Ома",
+    flow: ["Удельная теплоёмкость c", "Нагревание Q = c · m · Δt", "Плавление Q = λ · m"],
+    rules: [
+      {
+        id: "r7",
+        badge: "Формула нагревания",
+        title: "Количество теплоты при нагревании и охлаждении",
+        text: "При нагревании или охлаждении тело получает или отдаёт количество теплоты, зависящее от удельной теплоёмкости вещества, массы тела и изменения температуры.",
+        formulaType: "prod",
+        formulaTitle: "Формула количества теплоты",
+        left: "Q", right: "c · m · (t₂ − t₁)",
+        vars: [
+          { sym: "Q", name: "количество теплоты", unit: "Дж" },
+          { sym: "c", name: "удельная теплоёмкость", unit: "Дж/(кг·°C)" },
+          { sym: "m", name: "масса", unit: "кг" },
+          { sym: "t₂ − t₁", name: "изменение температуры", unit: "°C" }
+        ],
+        memoTitle: "Памятка «Вода — чемпион по теплоёмкости»",
+        memoText: "Удельная теплоёмкость воды велика (около 4200 Дж/(кг·°C)), поэтому вода долго греется и долго остывает. Изменение температуры Δt — это разность |t₂ − t₁|.",
+        tasks: [
+          { q: "1. Сколько теплоты нужно для нагрева 2 кг воды на 10 °C (c = 4200 Дж/(кг·°C))?", options: ["84 000 Дж", "2100 Дж", "8400 Дж", "42 000 Дж"], ans: 0, explain: "Q = 4200 · 2 · 10 = 84 000 Дж." },
+          { q: "2. Вода остыла с 80 °C до 30 °C. Чему равно изменение температуры |t₂ − t₁|?", options: ["50 °C", "110 °C", "80 °C", "30 °C"], ans: 0, explain: "Модуль разности температур: |30 − 80| = 50 °C." },
+          { q: "3. Почему металл при одинаковой массе и нагреве греется быстрее воды?", options: ["Удельная теплоёмкость металла меньше, чем у воды", "Удельная теплоёмкость металла больше", "Металл не проводит тепло", "У воды нет массы"], ans: 0, explain: "Чем меньше c, тем меньше теплоты нужно для изменения температуры." }
+        ]
+      },
+      {
+        id: "r8",
+        badge: "Фазовый переход",
+        title: "Количество теплоты при плавлении и кристаллизации",
+        text: "Во время плавления кристаллического тела при температуре плавления его температура не растёт — вся теплота идёт на разрушение кристаллической решётки.",
+        formulaType: "prod",
+        formulaTitle: "Формула теплоты плавления",
+        left: "Q", right: "λ · m",
+        vars: [
+          { sym: "Q", name: "теплота плавления / кристаллизации", unit: "Дж" },
+          { sym: "λ", name: "удельная теплота плавления", unit: "Дж/кг" },
+          { sym: "m", name: "масса вещества", unit: "кг" }
+        ],
+        memoTitle: "Памятка «Во время плавления температура стоит на месте!»",
+        memoText: "На графике нагревания горизонтальный участок — это плавление. Там t = const, поэтому формула c·m·Δt не работает — берём Q = λ · m.",
+        tasks: [
+          { q: "1. Сколько теплоты нужно, чтобы расплавить 0,5 кг льда при 0 °C (λ = 3,4·10⁵ Дж/кг)?", options: ["170 000 Дж", "680 000 Дж", "17 000 Дж", "34 000 Дж"], ans: 0, explain: "Q = λ · m = 340 000 · 0,5 = 170 000 Дж." },
+          { q: "2. Что происходит с температурой кристаллического тела во время плавления?", options: ["Остаётся постоянной", "Равномерно растёт", "Резко падает", "Всегда равна 0 °C"], ans: 0, explain: "При плавлении температура кристаллического тела не меняется." },
+          { q: "3. Какая формула описывает теплоту при кристаллизации вещества массой m?", options: ["Q = λ · m", "Q = c · m · Δt", "Q = U · I · t", "Q = F · s"], ans: 0, explain: "Теплота кристаллизации равна теплоте плавления: Q = λ · m." }
+        ]
+      }
+    ]
+  },
+{
+    id: "electricity",
+    step: "Тема 5",
+    section: "Электромагнетизм",
+    title: "Закон Ома и работа электрического тока",
+    summary: "Связь силы тока, напряжения и сопротивления, а также расчёт работы и мощности тока.",
+    prev: "Тема 4: Тепловые явления",
+    next: "Тема 6: Оптика и строение атома",
+    flow: ["Сила тока I и напряжение U", "Закон Ома I = U / R", "Работа тока A = U · I · t"],
+    rules: [
+      {
+        id: "r9",
+        badge: "Закон Ома",
+        title: "Закон Ома для участка цепи",
+        text: "Сила тока на участке цепи прямо пропорциональна напряжению на концах этого участка и обратно пропорциональна его электрическому сопротивлению.",
+        formulaType: "frac",
+        formulaTitle: "Закон Ома для участка цепи",
+        left: "I", num: "U", den: "R",
+        vars: [
+          { sym: "I", name: "сила тока", unit: "А" },
+          { sym: "U", name: "напряжение", unit: "В" },
+          { sym: "R", name: "сопротивление", unit: "Ом" }
+        ],
+        memoTitle: "Памятка «Вольтметр — параллельно, амперметр — последовательно»",
+        memoText: "Напряжение U измеряют вольтметром (параллельно), силу тока I — амперметром (последовательно). Из закона Ома удобно помнить: U = I · R.",
+        tasks: [
+          { q: "1. На резистор 12 Ом подано напряжение 6 В. Чему равна сила тока?", options: ["0,5 А", "2 А", "72 А", "18 А"], ans: 0, explain: "I = U / R = 6 / 12 = 0,5 А." },
+          { q: "2. При токе 3 А напряжение на лампе равно 12 В. Каково сопротивление лампы?", options: ["4 Ом", "36 Ом", "0,25 Ом", "15 Ом"], ans: 0, explain: "R = U / I = 12 / 3 = 4 Ом." },
+          { q: "3. Как изменится сила тока при увеличении напряжения в 2 раза (R не меняется)?", options: ["Увеличится в 2 раза", "Уменьшится в 2 раза", "Не изменится", "Увеличится в 4 раза"], ans: 0, explain: "Сила тока прямо пропорциональна напряжению." }
+        ]
+      },
+      {
+        id: "r10",
+        badge: "Работа тока",
+        title: "Работа и мощность электрического тока",
+        text: "Работа электрического тока на участке цепи равна произведению напряжения, силы тока и времени прохождения тока.",
+        formulaType: "prod",
+        formulaTitle: "Формула работы тока",
+        left: "A", right: "U · I · t",
+        vars: [
+          { sym: "A", name: "работа тока", unit: "Дж" },
+          { sym: "U", name: "напряжение", unit: "В" },
+          { sym: "I", name: "сила тока", unit: "А" },
+          { sym: "t", name: "время", unit: "с" }
+        ],
+        memoTitle: "Памятка «Время в формуле работы — всегда в секундах»",
+        memoText: "Если дано «2 минуты», подставь t = 120 с. Мощность тока можно найти как P = U · I.",
+        tasks: [
+          { q: "1. Какую работу совершит ток при U = 220 В и I = 2 А за 10 с?", options: ["4400 Дж", "110 Дж", "222 Дж", "440 Дж"], ans: 0, explain: "A = U · I · t = 220 · 2 · 10 = 4400 Дж." },
+          { q: "2. Чему равна мощность прибора при U = 12 В и I = 0,5 А?", options: ["6 Вт", "24 Вт", "12,5 Вт", "0,6 Вт"], ans: 0, explain: "P = U · I = 12 · 0,5 = 6 Вт." },
+          { q: "3. Сколько секунд в 5 минутах для формулы работы тока?", options: ["300 с", "50 с", "5 с", "60 с"], ans: 0, explain: "5 мин · 60 с/мин = 300 с." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "optics_atom",
+    step: "Тема 6",
+    section: "Оптика и атом",
+    title: "Закон отражения света и состав ядра атома",
+    summary: "От какой линии отсчитывают углы в оптике и как по массовому и зарядовому числу найти состав ядра.",
+    prev: "Тема 5: Электрический ток и закон Ома",
+    next: "Повторение всех памяток и задач",
+    flow: ["Нормаль к границе", "Угол падения α = углу отражения β", "Ядро: A нуклонов, Z протонов, A − Z нейтронов"],
+    rules: [
+      {
+        id: "r11",
+        badge: "Закон отражения",
+        title: "Закон отражения света",
+        text: "Луч падающий, луч отражённый и перпендикуляр в точку падения лежат в одной плоскости. Угол отражения равен углу падения.",
+        formulaType: "prod",
+
+
+formulaTitle: "Закон отражения света",
+        left: "β", right: "α",
+        vars: [
+          { sym: "α", name: "угол падения", unit: "град" },
+          { sym: "β", name: "угол отражения", unit: "град" }
+        ],
+        memoTitle: "Памятка «Угол берём от ПЕРПЕНДИКУЛЯРА, а не от зеркала!»",
+        memoText: "Если луч падает под углом 35° К ЗЕРКАЛУ, угол с перпендикуляром α = 90° − 35° = 55°, и угол отражения β тоже 55°.",
+        tasks: [
+          { q: "1. Угол падения луча на плоское зеркало равен 40°. Чему равен угол отражения?", options: ["40°", "50°", "80°", "20°"], ans: 0, explain: "Угол отражения равен углу падения: β = α = 40°." },
+          { q: "2. Угол между лучом и зеркалом равен 25°. Чему равен угол отражения?", options: ["65°", "25°", "50°", "155°"], ans: 0, explain: "α = 90° − 25° = 65°, значит и β = 65°." },
+          { q: "3. Угол между падающим и отражённым лучом равен 80°. Чему равен угол падения?", options: ["40°", "80°", "20°", "160°"], ans: 0, explain: "2α = 80°, значит α = 40°." }
+        ]
+      },
+      {
+        id: "r12",
+        badge: "Ядерная физика",
+        title: "Число протонов и нейтронов в ядре атома",
+        text: "В записи ядра верхний индекс A — массовое число (протоны + нейтроны), нижний индекс Z — зарядовое число (число протонов): например, ²³₁₁Na. Число нейтронов равно A − Z.",
+        formulaType: "prod",
+        formulaTitle: "Число нейтронов в ядре",
+        left: "N_нейтр", right: "A − Z",
+        vars: [
+          { sym: "A", name: "массовое число (протоны + нейтроны)", unit: "шт." },
+          { sym: "Z", name: "зарядовое число (протоны)", unit: "шт." },
+          { sym: "N_нейтр", name: "число нейтронов", unit: "шт." }
+        ],
+        memoTitle: "Памятка «Верх минус низ = нейтроны»",
+        memoText: "В записи ядра A пишется сверху слева, Z — снизу слева: ²³₁₁Na. A — сумма протонов и нейтронов, Z — число протонов. Нейтронов всегда A − Z.",
+        tasks: [
+          { q: "1. Сколько нейтронов в ядре с массовым числом 23 и зарядовым числом 11?", options: ["12", "23", "11", "34"], ans: 0, explain: "N_нейтр = 23 − 11 = 12." },
+          { q: "2. Сколько протонов в ядре с массовым числом 16 и зарядовым числом 8?", options: ["8", "16", "24", "4"], ans: 0, explain: "Число протонов равно зарядовому числу Z = 8." },
+          { q: "3. Что показывает массовое число ядра атома?", options: ["Суммарное число протонов и нейтронов", "Только число электронов", "Только число нейтронов", "Плотность ядра"], ans: 0, explain: "Массовое число A равно сумме протонов и нейтронов в ядре." }
+        ]
+      }
+    ]
+  }
+];
+
+
+let state = { tab: "map", topicIndex: 0, answers: {} };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state = {
+          tab: parsed.tab || "map",
+          topicIndex: typeof parsed.topicIndex === "number" ? parsed.topicIndex : 0,
+          answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {}
+        };
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function formatSym(sym) {
+  if (!sym) return "";
+  // Индексы физических величин: нижние через _, верхние через ^.
+  // Поддерживаются составные индексы, например v_ср, A_пол и 10^−3.
+  return String(sym)
+    .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+    .replace(/\^([\wА-Яа-яα-ωΑ-Ω−+-]+)/g, "<sup>$1</sup>")
+    .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+    .replace(/_([\wА-Яа-я]+)/g, "<sub>$1</sub>");
+}
+
+const FIPI_BANK_URL = "https://oge.fipi.ru/bank/index.php?proj=B24AFED7DE6AB5BC461219556CCA4F9B";
+
+function renderFormulaBlock(rule) {
+  let exprHtml = "";
+  if (rule.formulaType === "frac") {
+    exprHtml = "<span>" + formatSym(rule.left) + "</span><span>=</span><span class='frac'><span class='frac-top'>" + formatSym(rule.num) + "</span><span class='frac-bot'>" + formatSym(rule.den) + "</span></span>";
+  } else {
+    exprHtml = "<span>" + formatSym(rule.left) + "</span><span>=</span><span>" + formatSym(rule.right) + "</span>";
+  }
+  const varsHtml = rule.vars.map(function (v) {
+    return "<div class='var-chip'><span class='var-sym'>" + formatSym(v.sym) + "</span><span class='var-name'>" + v.name + "</span><span class='var-unit'>" + v.unit + "</span></div>";
+  }).join("");
+  return "<div class='formula-card'><div class='formula-label'>" + rule.formulaTitle + "</div><div class='math-display'>" + exprHtml + "</div><div class='vars-grid'>" + varsHtml + "</div></div>";
+}
+
+
+function getAllTasksCount() {
+  let total = 0;
+  for (let i = 0; i < TOPICS.length; i++) {
+    for (let j = 0; j < TOPICS[i].rules.length; j++) total += TOPICS[i].rules[j].tasks.length;
+  }
+  return total;
+}
+
+function getCorrectTasksCount() {
+  let correct = 0;
+  for (let i = 0; i < TOPICS.length; i++) {
+    const rules = TOPICS[i].rules;
+    for (let j = 0; j < rules.length; j++) {
+      for (let k = 0; k < rules[j].tasks.length; k++) {
+        if (state.answers[rules[j].id + "_q" + k] === rules[j].tasks[k].ans) correct++;
+      }
+    }
+  }
+  return correct;
+}
+
+function updateProgressPill() {
+  const pill = document.getElementById("progressPill");
+  if (pill) pill.textContent = "Верно решено: " + getCorrectTasksCount() + " / " + getAllTasksCount();
+}
+
+function switchTab(tabName) {
+  state.tab = tabName;
+  saveState();
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+  });
+  document.getElementById("view-map").style.display = tabName === "map" ? "block" : "none";
+  document.getElementById("view-lessons").style.display = tabName === "lessons" ? "block" : "none";
+  document.getElementById("view-memos").style.display = tabName === "memos" ? "block" : "none";
+  if (tabName === "lessons") renderLesson();
+  if (tabName === "memos") renderMemosBank();
+}
+
+function openTopic(idx) {
+  state.topicIndex = idx;
+  saveState();
+  switchTab("lessons");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderTopicChain() {
+  const wrap = document.getElementById("topicChainList");
+  if (!wrap) return;
+  wrap.innerHTML = TOPICS.map(function (t, idx) {
+    return "<div class='topic-card'><div><span class='topic-step'>" + t.step + " • " + t.section + "</span><h3 class='topic-title'>" + t.title + "</h3><p class='topic-desc'>" + t.summary + "</p><div class='topic-links'><div><strong>Опирается на:</strong> " + t.prev + "</div><div><strong>Ведёт к:</strong> " + t.next + "</div></div></div><button class='btn btn-primary' onclick='openTopic(" + idx + ")'>Открыть тему и задачи</button></div>";
+  }).join("");
+}
+
+function renderLessonNav() {
+  const nav = document.getElementById("lessonNav");
+  if (!nav) return;
+  nav.innerHTML = TOPICS.map(function (t, idx) {
+    return "<button class='lesson-pill" + (idx === state.topicIndex ? " active" : "") + "' onclick='openTopic(" + idx + ")'>" + t.step + ": " + t.section + "</button>";
+  }).join("");
+}
+
+function renderLesson() {
+  renderLessonNav();
+  const topic = TOPICS[state.topicIndex] || TOPICS[0];
+  const container = document.getElementById("lessonContent");
+  if (!container) return;
+  const flowHtml = topic.flow.map(function (node, i) {
+    return "<span class='mini-node'>" + formatSym(node) + "</span>" + (i < topic.flow.length - 1 ? "<span class='mini-arrow'>→</span>" : "");
+  }).join("");
+  const rulesHtml = topic.rules.map(function (rule) {
+    const tasksHtml = rule.tasks.map(function (task, qIdx) {
+      const qKey = rule.id + "_q" + qIdx;
+      const picked = state.answers[qKey];
+      const answered = picked !== undefined;
+      const optsHtml = task.options.map(function (opt, oIdx) {
+        let cls = "opt-btn";
+        if (answered) {
+          if (oIdx === task.ans) cls += " correct";
+          else if (oIdx === picked) cls += " wrong";
+        }
+        return "<button class='" + cls + "' onclick='answerTask(\"" + qKey + "\", " + task.ans + ", " + oIdx + ")'>" + formatSym(opt) + "</button>";
+      }).join("");
+      let fbClass = "feedback" + (answered ? (picked === task.ans ? " show ok" : " show bad") : "");
+      let fbText = answered ? (picked === task.ans ? "Верно! " + formatSym(task.explain) : "Есть ошибка. Правильно: «" + formatSym(task.options[task.ans]) + "». " + formatSym(task.explain)) : "";
+      return "<div class='task-card'><p class='task-q'>" + formatSym(task.q) + "</p><div class='options-list'>" + optsHtml + "</div><div class='" + fbClass + "'>" + fbText + "</div></div>";
+    }).join("");
+    const fipiTasksHtml = "<div class='task-card fipi-task-card'><p class='task-q'>Дополнительная практика: задания из официального открытого банка ФИПИ.</p><p>В банке выбери раздел физики и соответствующую тему: " + rule.title + ". Набор заданий обновляется на стороне ФИПИ.</p><a class='btn btn-primary' href='" + FIPI_BANK_URL + "' target='_blank' rel='noopener noreferrer'>Открыть задания ФИПИ ↗</a></div>";
+    return "<article class='rule-box'><span class='rule-badge'>" + rule.badge + "</span><h3 class='rule-title'>" + rule.title + "</h3><p class='rule-text'>" + formatSym(rule.text) + "</p>" + renderFormulaBlock(rule) + "<div class='memo-box'><div class='memo-title'>" + rule.memoTitle + "</div><p class='memo-text'>" + rule.memoText + "</p></div><div class='tasks-header'>Практика сразу по правилу (3 задачи):</div>" + tasksHtml + "<div class='tasks-header'>Дополнительная практика — ФИПИ</div>" + fipiTasksHtml + "</article>";
+  }).join("");
+  const prevBtn = state.topicIndex > 0 ? "<button class='btn btn-soft' onclick='openTopic(" + (state.topicIndex - 1) + ")'>← Предыдущая тема</button>" : "<span></span>";
+  const nextBtn = state.topicIndex < TOPICS.length - 1 ? "<button class='btn btn-primary' onclick='openTopic(" + (state.topicIndex + 1) + ")'>Следующая тема →</button>" : "<button class='btn btn-primary' onclick='switchTab(\"memos\")'>Перейти ко всем памяткам →</button>";
+  container.innerHTML = "<div class='section-head'><div><span class='topic-step'>" + topic.step + " • " + topic.section + "</span><h2 style='margin-top:4px;'>" + topic.title + "</h2><p>" + topic.summary + "</p></div></div><div class='mini-flow'>" + flowHtml + "</div>" + rulesHtml + "<div class='footer-pager'>" + prevBtn + nextBtn + "</div>";
+}
+
+
+function answerTask(qKey, correctIdx, chosenIdx) {
+  state.answers[qKey] = chosenIdx;
+  saveState();
+  updateProgressPill();
+  renderLesson();
+}
+
+function renderMemosBank() {
+  const list = document.getElementById("memosBankList");
+  const input = document.getElementById("memoSearch");
+  if (!list) return;
+  const query = input ? input.value.trim().toLowerCase() : "";
+  const cards = [];
+  for (let i = 0; i < TOPICS.length; i++) {
+    const topic = TOPICS[i];
+    for (let j = 0; j < topic.rules.length; j++) {
+      const rule = topic.rules[j];
+      const hay = (topic.title + " " + topic.section + " " + rule.title + " " + rule.memoTitle + " " + rule.memoText).toLowerCase();
+      if (!query || hay.indexOf(query) !== -1) {
+        cards.push("<div class='bank-card'><div class='bank-topic'>" + topic.step + " • " + topic.section + "</div><h3 class='bank-title'>" + rule.title + "</h3>" + renderFormulaBlock(rule) + "<div class='memo-box' style='margin-bottom:10px;'><div class='memo-title'>" + rule.memoTitle + "</div><p class='memo-text'>" + rule.memoText + "</p></div><button class='btn btn-soft' onclick='openTopic(" + i + ")'>Открыть тему и задачи</button></div>");
+      }
+    }
+  }
+  list.innerHTML = cards.length ? cards.join("") : "<p style='color:var(--muted);'>По вашему запросу ничего не найдено.</p>";
+}
+
+function resetProgress() {
+  state.answers = {};
+  saveState();
+  updateProgressPill();
+  renderLesson();
+  renderMemosBank();
+}
+
+loadState();
+renderTopicChain();
+updateProgressPill();
+switchTab(state.tab);
+</script>
+</body>
+</html>
